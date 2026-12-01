@@ -1,0 +1,38 @@
+#afo-entry[hidden], #copa-republica-link[hidden] { display: none; }
+#afo-entry {
+  justify-content: center;
+  background: #142838;
+  color: #ffda8c;
+  border-color: #98743b;
+  font: 700 1.8rem Georgia, serif;
+  letter-spacing: .06em;
+}
+#afo-dialog {
+  width: min(100% - 24px, 560px);
+  max-height: 92dvh;
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #98743b;
+  border-radius: 18px;
+  background: #122332;
+  color: #fff;
+}
+#afo-dialog::backdrop { background: #060e18c9; }
+.afo-hero {
+  padding: 16px 22px 24px;
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(0deg,#081923 0%,#0b1d2740 80%),url('./images/afo-2027-llao-llao.webp') center / cover;
+}
+.afo-hero h1 { margin: auto 0 8px; padding-top: 80px; color: #ffda8c; font: 700 clamp(2.7rem, 10vw, 5rem) Georgia, serif; }
+.afo-hero p { margin: 3px 0; }
+.afo-body { padding: 20px; }
+#afo-back { align-self: flex-start; background: #102535; color: white; }
+#afo-form label { display: block; margin: 12px 0; }
+#afo-form input { display: block; width: 100%; }
+#afo-admin { margin-bottom: 16px; }
