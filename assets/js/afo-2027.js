@@ -18,7 +18,6 @@
     <div class="afo-body">
       <p>Solicitá tu lugar para que la Federación se ponga en contacto con vos. Tu inscripción se confirmará cuando recibamos la seña.</p>
       <button type="button" class="button" id="afo-cta">Quiero mi lugar</button>
-      <button type="button" class="button secondary" id="afo-login" hidden>Ingresar a mi cuenta FAFG</button>
       <form id="afo-form" hidden>
         <label>Nombre y apellido<input name="nombre" autocomplete="name" required minlength="3" maxlength="150"></label>
         <label>Correo de tu cuenta FAFG<input name="email" type="email" autocomplete="email" readonly></label>
@@ -30,7 +29,6 @@
   document.body.append(dialog);
   const form = byId('afo-form');
   const cta = byId('afo-cta');
-  const login = byId('afo-login');
   const response = byId('afo-response');
   const thankYou = '¡Gracias! Ya estás en la lista de preinscripción al AFO 2027. La Federación se va a contactar con vos por teléfono o WhatsApp para indicarte cómo abonar la seña y confirmar tu lugar.';
   let state = {};
@@ -53,7 +51,6 @@
     preview = isPreview;
     form.reset();
     form.hidden = true;
-    login.hidden = true;
     cta.hidden = !preview && state.registrada;
     response.textContent = cta.hidden ? thankYou : '';
     if (!dialog.open) dialog.showModal();
@@ -62,21 +59,16 @@
   entry.addEventListener('click', () => open(!state.abierta));
   byId('afo-preview').addEventListener('click', () => open(true));
   byId('afo-back').addEventListener('click', () => dialog.close());
-  login.addEventListener('click', () => {
-    dialog.close();
-    document.querySelector('button[data-go="perfil"]')?.click();
-  });
   cta.addEventListener('click', () => {
     if (!preview && !session) {
-      login.hidden = false;
-      response.textContent = 'Ingresá a tu cuenta FAFG para enviar tu preinscripción.';
+      dialog.close();
+      document.querySelector('button[data-go="perfil"]')?.click();
       return;
     }
     const metadata = session?.user?.user_metadata || {};
     form.elements.nombre.value = metadata.nombre_completo || metadata.full_name || '';
     form.elements.email.value = session?.user?.email || '';
     form.hidden = false;
-    login.hidden = true;
     cta.hidden = true;
     response.textContent = preview ? 'Vista previa. El envío es de prueba y no guarda datos.' : '';
     form.elements.telefono.focus();

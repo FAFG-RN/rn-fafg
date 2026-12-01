@@ -71,3 +71,5 @@
 #afo-form label { display: block; margin: 12px 0; }
 #afo-form input { display: block; width: 100%; }
 #afo-admin { margin-bottom: 16px; }
+
+#afo-dialog [hidden] { display: none !important; }
