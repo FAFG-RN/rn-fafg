@@ -425,3 +425,25 @@ Se reemplaza la foto de bienvenida por la imagen del usuario con el escudo L1 el
 - Pendiente: revisión móvil, autorización de fusión/publicación. No confundir cierre informal con validación oficial FAFG.
 
 - 2026-11-27: Luciano autorizó explícitamente la publicación del PR #45. Revisión previa: PR fusionable, sin cambios en las tarjetas ni base de datos. Intento de QA con Playwright no ejecutable: navegadores ausentes y launcher Chromium sin binario; no afirmar prueba móvil real. Se procede con verificaciones de sintaxis/modelo previas y comprobación HTTP posterior al despliegue. Estado de publicación verificable en PR #45 y GitHub Pages.
+
+## AFO 2027 · Preinscripción
+
+La rama de desarrollo agrega el acceso AFO 2027 en Inicio. La Copa de la República
+sigue visible mientras la preinscripción esté cerrada. El administrador puede abrir
+la vista previa, simular un envío y habilitar o cerrar el registro desde Mi perfil.
+La vista previa no guarda registros. El envío real requiere una cuenta FAFG y guarda
+una solicitud por cuenta con nombre, correo, teléfono y localidad del perfil, si consta.
+El lugar se confirma por la Federación después de recibir la seña.
+
+Aplicar `supabase/afo-2027.sql` antes de publicar el frontend. La migración inicia
+con inscripción cerrada. Probar con administrador, operador y usuario jugador.
+
+La planilla privada se enlaza desde el panel. Para activar la sincronización de
+Google Sheets cada cinco minutos, abrir Extensiones → Apps Script en esa planilla,
+pegar `integrations/afo-2027-sheets.gs`, crear la propiedad de script
+`AFO_SHEETS_TOKEN` con la clave generada en Administración FAFG y ejecutar
+`instalarSincronizacionAfo` con la cuenta propietaria, autorizando el acceso.
+Conservar la pestaña Preinscripciones para la sincronización. Usar otra pestaña
+para notas de seguimiento. La clave permite únicamente leer el registro y puede
+rotarse en el panel. Mantener la planilla y el proyecto de Apps Script privados.
+El administrador también puede descargar un CSV desde la app.
