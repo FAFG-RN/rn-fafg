@@ -428,9 +428,9 @@ Se reemplaza la foto de bienvenida por la imagen del usuario con el escudo L1 el
 
 ## AFO 2027 · Preinscripción
 
-La rama de desarrollo agrega el acceso AFO 2027 en Inicio. La Copa de la República
-sigue visible mientras la preinscripción esté cerrada. El administrador puede abrir
-la vista previa, simular un envío y habilitar o cerrar el registro desde Mi perfil.
+La rama de desarrollo agrega el acceso AFO 2027 en Inicio. Se retiró de Inicio el enlace de inscripción a la Copa de la República. Con el AFO
+cerrado, el acceso con la gráfica del banner solo se muestra al administrador y
+abre la vista previa. Desde Mi perfil también puede abrir la vista previa, simular un envío y habilitar o cerrar el registro desde Mi perfil.
 La vista previa no guarda registros. El envío real requiere una cuenta FAFG y guarda
 una solicitud por cuenta con nombre, correo, teléfono y localidad del perfil, si consta.
 El lugar se confirma por la Federación después de recibir la seña.

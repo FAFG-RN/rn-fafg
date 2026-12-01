@@ -1,11 +1,46 @@
-#afo-entry[hidden], #copa-republica-link[hidden] { display: none; }
+#afo-entry[hidden] { display: none; }
 #afo-entry {
-  justify-content: center;
-  background: #142838;
-  color: #ffda8c;
-  border-color: #98743b;
-  font: 700 1.8rem Georgia, serif;
-  letter-spacing: .06em;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  grid-column: 1 / -1;
+  min-height: 106px;
+  padding: 20px;
+  border: 1px solid #67c8eb;
+  border-radius: 17px;
+  background: radial-gradient(ellipse at 50% 0%, #276896, transparent 80%), #0d2e53;
+  color: #ffdc83;
+  box-shadow: 0 7px 18px #06172f50;
+  font: 800 clamp(1.8rem, 5vw, 2.5rem)/1.15 Montserrat, Inter, system-ui, sans-serif;
+  letter-spacing: .075em;
+  text-align: center;
+  cursor: pointer;
+}
+#afo-entry::before,
+#afo-entry::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 58%;
+  height: 29%;
+  border-radius: 100%;
+  pointer-events: none;
+}
+#afo-entry::before {
+  top: -25%;
+  left: -10%;
+  transform: rotate(-8deg);
+  box-shadow: 0 5px #49b9df, 0 7px #dfb554;
+}
+#afo-entry::after {
+  right: -10%;
+  bottom: -25%;
+  transform: rotate(-8deg);
+  box-shadow: 0 -5px #49b9df, 0 -7px #dfb554;
+}
+#afo-entry:focus-visible { outline: 3px solid #ffdc83; outline-offset: 3px; }
+@media (hover: hover) {
+  #afo-entry:hover { border-color: #ffdc83; background-color: #123d65; }
 }
 #afo-dialog {
   width: min(100% - 24px, 560px);
@@ -29,7 +64,7 @@
   text-align: center;
   background: linear-gradient(0deg,#081923 0%,#0b1d2740 80%),url('./images/afo-2027-llao-llao.webp') center / cover;
 }
-.afo-hero h1 { margin: auto 0 8px; padding-top: 80px; color: #ffda8c; font: 700 clamp(2.7rem, 10vw, 5rem) Georgia, serif; }
+.afo-hero h1 { margin: auto 0 8px; padding-top: 80px; color: #ffda8c; font: 800 clamp(2.7rem, 10vw, 5rem)/1.1 Montserrat, Inter, system-ui, sans-serif; }
 .afo-hero p { margin: 3px 0; }
 .afo-body { padding: 20px; }
 #afo-back { align-self: flex-start; background: #102535; color: white; }
