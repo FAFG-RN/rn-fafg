@@ -56,7 +56,7 @@
     if (!dialog.open) dialog.showModal();
   }
 
-  entry.addEventListener('click', () => open(!state.abierta));
+  entry.addEventListener('click', () => open(!state.abierta && !state.admin));
   byId('afo-preview').addEventListener('click', () => open(true));
   byId('afo-back').addEventListener('click', () => dialog.close());
   cta.addEventListener('click', () => {
@@ -92,7 +92,7 @@
         state.registrada = true;
       }
       form.hidden = true;
-      response.textContent = preview ? 'Vista previa · ' + thankYou : thankYou;
+      response.textContent = preview ? 'Prueba completada. Este envío de vista previa no guardó datos.' : thankYou;
     } finally {
       button.disabled = false;
     }
