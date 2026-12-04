@@ -1,10 +1,13 @@
-const CACHE_NAME = 'footgolf-cache-v1.3';
+const CACHE_NAME = 'footgolf-cache-ranking-20261202';
 const SHEET_URL =
   'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ_z4_nPfXouAPBrb5eP2u5JqNXsg1aQedaRk25l36isMLJy21nPlxeKE1GvOX75MFp5sCLXjc6BegJ/pub?output=csv';
 
 const urlsToCache = [
   './',
   './index.html',
+  './categorias.html',
+  './js/ranking-public.js?v=rank-20261202',
+  './data/ranking-2026-12-02.json',
   './css/base.css',
   './css/responsive.css',
   './js/main.js',
@@ -42,6 +45,7 @@ const urlsToCache = [
 
 // Install event - cache assets
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   console.log('[Service Worker] Installing...');
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -58,13 +62,13 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) =>
       Promise.all(
         cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
+          if (cacheName.startsWith('footgolf-cache-') && cacheName !== CACHE_NAME) {
             console.log('[Service Worker] Deleting old cache:', cacheName);
             return caches.delete(cacheName);
           }
         }),
       ),
-    ),
+    ).then(() => self.clients.claim()),
   );
 });
 
@@ -101,6 +105,18 @@ self.addEventListener('fetch', (event) => {
           }),
         ),
     );
+    return;
+  }
+
+  // Keep ranking pages current, with an offline fallback.
+  if (event.request.mode === 'navigate' && new URL(event.request.url).origin === self.location.origin) {
+    event.respondWith(fetch(event.request).then(async response => {
+      if (response.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(event.request, response.clone()).catch(() => {});
+      }
+      return response;
+    }).catch(async () => (await caches.match(event.request)) || Response.error()));
     return;
   }
 
