@@ -15,7 +15,7 @@ function parseStringToNumber(position, decimal = false) {
 export async function getRanking() {
   try {
     const approved = await window.FAFGPublishedRanking?.latest();
-    if (approved) return { ranking: window.FAFGPublishedRanking.general(approved.payload), lastUpdate: new Date(approved.payload.updated).toLocaleDateString('es-AR') };
+    if (approved) return { ranking: window.FAFGPublishedRanking.general(approved.payload), lastUpdate: window.FAFGPublishedRanking.dateLabel(approved.payload.updated) };
     const response = await fetch(SHEET_URL);
     const data = await response.text();
     const rows = data.split('\n');
