@@ -459,3 +459,7 @@ El selector de Copa de la República incorpora Ronda 1 (6/12) y Ronda 2 (7/12), 
 ### Espaciado de resultados de Copa
 
 Los botones de jugadores de Copa mantienen su altura y quedan separados 10 px, como las tarjetas de Liga 1. Se elimina el margen vertical duplicado dentro de la grilla; no cambian los filtros, las rondas, los resultados ni las otras competencias.
+
+## 2026-12-08 — Entrada pública directa para el anuncio
+
+Inicio agrega una entrada a la consulta pública ya existente de Carreras deportivas. Es solo un acceso directo: no cambia autenticación, exposición de datos, vinculación de ficha ni el estado del botón AFO. Las tarjetas se muestran únicamente donde ya hay planillas cargadas.
