@@ -455,3 +455,7 @@ Se agrega al bloque Copa de la República la Ronda 3 y la clasificación final, 
 ### Consulta de todas las rondas
 
 El selector de Copa de la República incorpora Ronda 1 (6/12) y Ronda 2 (7/12), conservando Ronda 3 (8/12) y la clasificación final. Los filtros y la búsqueda se aplican a la ronda elegida. Se reutilizan los resultados ya cotejados, sin editar el conjunto de datos ni el Ranking Nacional.
+
+### Espaciado de resultados de Copa
+
+Los botones de jugadores de Copa mantienen su altura y quedan separados 10 px, como las tarjetas de Liga 1. Se elimina el margen vertical duplicado dentro de la grilla; no cambian los filtros, las rondas, los resultados ni las otras competencias.
