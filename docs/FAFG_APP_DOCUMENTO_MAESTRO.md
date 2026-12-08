@@ -451,3 +451,7 @@ El administrador también puede descargar un CSV desde la app.
 ## 2026-12-08 — Resultados Copa de la República en Mis torneos FAFG
 
 Se agrega al bloque Copa de la República la Ronda 3 y la clasificación final, con consulta por Copa A/B/C, categoría y jugador. La coincidencia única por nombre muestra el resultado propio. Se conservan NPT y ausencia de total, sin inventar golpes ni posiciones. Origen: clasificación final RE3 y hojas COPA A/B/C cotejadas con AC1/AC2/AC3 en la planilla aportada. 66 jugadores (22 por Copa), 61 totales finales y 62 scores en Ronda 3. Solo se incluyen campos deportivos; el Excel y sus datos administrativos permanecen privados. Sin cambios en ranking, puntos o Supabase.
+
+### Consulta de todas las rondas
+
+El selector de Copa de la República incorpora Ronda 1 (6/12) y Ronda 2 (7/12), conservando Ronda 3 (8/12) y la clasificación final. Los filtros y la búsqueda se aplican a la ronda elegida. Se reutilizan los resultados ya cotejados, sin editar el conjunto de datos ni el Ranking Nacional.
