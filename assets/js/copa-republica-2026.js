@@ -47,7 +47,7 @@
     host.append(personal);
     paintProfile();
     const controls = el('div', 'copa-filtros');
-    const [viewLabel, view] = select('Resultados', [['final','Clasificación final'], ['r3','Ronda 3']]);
+    const [viewLabel, view] = select('Resultados', [['final','Clasificación final'], ['r1','Ronda 1 · 6/12'], ['r2','Ronda 2 · 7/12'], ['r3','Ronda 3 · 8/12']]);
     const [copaLabel, copa] = select('Copa', [['','Todas las copas'], ...['A','B','C'].map(x => [x,'Copa '+x])]);
     const categoryList = ['General','Damas','Juveniles','Senior','Veteranos','Máster'].filter(c => entries.some(x=>x.categoria===c));
     const [categoryLabel, category] = select('Categoría', [['','Todas las categorías'], ...categoryList.map(c => [c,c === 'General' ? 'General (categoría)' : c])]);
@@ -63,24 +63,25 @@
     host.append(controls, count, list, el('p','league-muted league-footnote','Fuente: planilla final de la Copa. NPT: no presentó tarjeta. Estos resultados no modifican el Ranking Nacional.'));
     const byName = new Intl.Collator('es');
     draw = () => {
-      const r3 = view.value === 'r3';
-      const eligible = entries.filter(p => (!copa.value || p.copa === copa.value) && (!category.value || p.categoria === category.value) && (!r3 || typeof p.rondas[2] === 'number'));
-      eligible.sort((a,b) => r3 ? a.rondas[2] - b.rondas[2] || byName.compare(a.nombre,b.nombre) :
+      const round = ['r1','r2','r3'].indexOf(view.value);
+      const byRound = round !== -1;
+      const eligible = entries.filter(p => (!copa.value || p.copa === copa.value) && (!category.value || p.categoria === category.value) && (!byRound || typeof p.rondas[round] === 'number'));
+      eligible.sort((a,b) => byRound ? a.rondas[round] - b.rondas[round] || byName.compare(a.nombre,b.nombre) :
         (copa.value ? (a.puestoCopa ?? 999)-(b.puestoCopa ?? 999) : (a.puestoGeneral ?? 999)-(b.puestoGeneral ?? 999)) || byName.compare(a.nombre,b.nombre));
       const tokens = norm(search.value).split(/\s+/).filter(Boolean);
       const found = eligible.filter(p=>tokens.every(t=>norm(p.nombre).includes(t)));
       count.textContent = found.length + (found.length===1 ? ' jugador' : ' jugadores') +
-        (r3 ? ' con score en Ronda 3' : ' · ' + found.filter(p=>p.total!==null).length + ' con total final');
+        (byRound ? ' con score en Ronda ' + (round + 1) : ' · ' + found.filter(p=>p.total!==null).length + ' con total final');
       list.replaceChildren();
       if (!found.length) { list.append(el('p','league-note','No se encontraron resultados para estos filtros.')); return; }
       for (const p of found) {
         const row = el('details','league-round copa-row');
         const head = el('summary');
         const name = el('span','copa-name');
-        const pos = r3 ? null : copa.value ? p.puestoCopa : category.value ? (p.total === null ? null : eligible.indexOf(p)+1) : p.puestoGeneral;
+        const pos = byRound ? null : copa.value ? p.puestoCopa : category.value ? (p.total === null ? null : eligible.indexOf(p)+1) : p.puestoGeneral;
         name.append(el('strong',null,(pos===null ? '' : pos+'° · ') + p.nombre),
           el('small','league-muted','Copa '+p.copa+' · '+p.categoria));
-        const label = r3 ? p.rondas[2] + ' golpes' : p.total === null ? 'Sin total' : p.total + ' (' + par(p.par) + ')';
+        const label = byRound ? p.rondas[round] + ' golpes' : p.total === null ? 'Sin total' : p.total + ' (' + par(p.par) + ')';
         head.append(name, el('span','league-open copa-score',label));
         const body = el('div','league-round-content copa-detail');
         body.append(el('p',null,p.rondas.map((v,i) => 'R'+(i+1)+': '+score(v)).join(' · ')),
