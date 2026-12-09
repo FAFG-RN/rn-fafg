@@ -3,23 +3,23 @@
 'use strict';
 const profile=document.getElementById('private-profile');
 if(!profile||typeof client==='undefined'||!client?.auth)return;
-const panel=document.createElement('section');panel.className='card';panel.hidden=true;
+const panel=document.createElement('section');panel.className='card hidden';panel.hidden=true;
 panel.innerHTML='<h3>Mis tarjetas</h3><p id="fafg-dni-note">Ingresá tu DNI una sola vez para ver tus tarjetas publicadas.</p><form id="fafg-dni-form" autocomplete="off"><label for="fafg-dni-name">Nombre y apellido</label><input id="fafg-dni-name" type="text" maxlength="140" autocomplete="name" required><label for="fafg-dni-number">DNI</label><input id="fafg-dni-number" type="text" inputmode="numeric" maxlength="12" autocomplete="off" required><button type="submit" class="button">Vincular mis tarjetas</button></form><button type="button" id="fafg-my-cards" hidden class="button">Ver todas mis tarjetas</button><p role="status" id="fafg-dni-message"></p>';
 profile.prepend(panel);
 const find=id=>panel.querySelector('#'+id),form=find('fafg-dni-form'),open=find('fafg-my-cards'),number=find('fafg-dni-number'),name=find('fafg-dni-name'),msg=find('fafg-dni-message'),note=find('fafg-dni-note');
 const submit=form.querySelector('button');
 let userId=null,epoch=0;
 function render(linked){
-  form.hidden=linked;open.hidden=!linked;
+  form.hidden=linked;form.classList.toggle('hidden',linked);open.hidden=!linked;open.classList.toggle('hidden',!linked);
   note.textContent=linked?'Tu historial publicado está vinculado a esta cuenta.':'Ingresá tu nombre como figura en los resultados y tu DNI una sola vez.';
 }
 async function session(session){
   const user=session?.user;
   if(userId===(user?.id??null))return;
-  const seq=++epoch;userId=user?.id??null;panel.hidden=true;number.value='';name.value='';msg.textContent='';submit.disabled=false;render(false);
+  const seq=++epoch;userId=user?.id??null;panel.hidden=true;panel.classList.add('hidden');number.value='';name.value='';msg.textContent='';submit.disabled=false;render(false);
   if(!userId)return;
   name.value=String(user.user_metadata?.nombre_completo||user.user_metadata?.name||'').slice(0,140);
-  try{const {data,error}=await client.rpc('fafg_mis_tarjetas_preferencia');if(seq!==epoch||error)return;render(typeof data==='string'&&data.length>0);panel.hidden=false;}catch{}
+  try{const {data,error}=await client.rpc('fafg_mis_tarjetas_preferencia');if(seq!==epoch||error)return;render(typeof data==='string'&&data.length>0);panel.hidden=false;panel.classList.remove('hidden');}catch{}
 }
 open.onclick=()=>window.FAFGCareers?.openPublicCards();
 form.onsubmit=async e=>{
