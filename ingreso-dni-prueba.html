@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://kkrzqxiomkorxyjlnjqc.supabase.co; form-action 'none'; base-uri 'none'">
+<title>FAFG · Ingreso de prueba</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#102c53;color:#f3f8ff;min-height:100svh;display:grid;place-items:center;padding:1rem}main{width:min(100%,28rem);background:#183d66;border:1px solid #607e9d;padding:1.4rem;border-radius:1rem}h1{line-height:1.15;margin:.6rem 0}p{line-height:1.45}label,input,button{display:block;width:100%;font:inherit}input,button{min-height:46px;border-radius:.55rem;padding:.55rem .75rem;margin:.55rem 0}input{border:1px solid #91aac2; background:#fcfdff;color:#152d45}button{border:0;background:#d5efff;color:#102c53;font-weight:700;cursor:pointer}button:disabled{opacity:.65}a{color:#d5efff}small{color:#e0ecf4}#message:empty{display:none}
+</style>
+</head>
+<body><main>
+<small>Federación Argentina de Footgolf · Prueba privada</small>
+<h1>Ingresá con tu DNI</h1>
+<p id="intro">Usá el DNI de tu ficha FAFG. Para este primer ingreso, vas a necesitar abrir el enlace que recibas en el correo de tu cuenta.</p>
+<form id="pilot" hidden>
+<label for="dni">DNI sin puntos</label>
+<input id="dni" inputmode="numeric" autocomplete="off" pattern="[0-9]{7,8}" maxlength="8" required placeholder="7 u 8 números">
+<button type="submit">Enviarme el enlace</button>
+</form>
+<p id="message" role="status" aria-live="polite"></p>
+<p><a href="./app.html">Volver a la app FAFG</a></p>
+</main>
+<script>
+(()=>{const form=document.querySelector('#pilot'), msg=document.querySelector('#message'), field=document.querySelector('#dni'), button=form.querySelector('button');const token=new URLSearchParams(location.hash.slice(1)).get('prueba');try{if(location.hash)history.replaceState(null,'',location.pathname)}catch{}
+if(!token||!/^[0-9a-f]{64}$/.test(token)){document.querySelector('#intro').hidden=true;msg.textContent='Para probar esta opción, abrí tu enlace privado completo.';return;}
+form.hidden=false;
+form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;button.disabled=true;msg.textContent='Solicitando el enlace…';
+try{const r=await fetch('https://kkrzqxiomkorxyjlnjqc.supabase.co/functions/v1/fafg-dni-pilot',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_9BJJ0ZYFX1B6hkmG-wUbhg_llNAeGc5'},body:JSON.stringify({token,dni:field.value.trim()})});
+if(!r.ok)throw new Error('request');field.value='';form.hidden=true;msg.textContent='Si el DNI coincide con la invitación, vas a recibir un enlace en el correo de tu cuenta. Si estás en Safari privado, copiá el enlace del correo y abrilo en esa misma pestaña para mantener la sesión ahí.';}
+catch{msg.textContent='No pudimos solicitar el enlace. Esperá un minuto y reintentá, o ingresá con tu correo y contraseña desde la app.';button.disabled=false;}
+});
+})();
+</script>
+</body></html>
