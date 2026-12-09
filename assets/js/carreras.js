@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const M=window.FAFGCareerModel;if(!M)return;
-const sources=[['serrano','data/tour-serrano-2026.json','Resultados y posiciones Serrano'],['serranoCards','data/tour-serrano-2026-hoyos.json','Tarjetas Serrano'],['bafg','data/tour-bafg-2026.json','Resultados y posiciones BAFG'],['bafgCards','data/tour-bafg-2026-hoyos.json','Tarjetas BAFG'],['general','data/ranking-general-2026.csv','Ranking nacional Caballeros','csv'],['femenino','data/ranking-femenino-2026.csv','Ranking nacional Damas','csv'],['categories','data/ranking-categorias-2026.json','Ranking por categorías'],['santaFe','data/tour-santa-fe-2026-re1-re9.json','Resultados Santa Fe'],['santaFeCards','data/tour-santa-fe-2026-hoyos.json','Tarjetas Santa Fe'],['santaFePositions','data/tour-santa-fe-2026-posiciones.json','Posiciones Santa Fe'],['sudoeste','data/tour-sudoeste-2026-re1-re7.json','Resultados Sudoeste'],['sudoesteCards','data/tour-sudoeste-2026-hoyos.json','Tarjetas Sudoeste'],['sudoestePositions','data/tour-sudoeste-2026-posiciones.json','Posiciones Sudoeste'],['ramallo','data/tour-ramallo-2026-re1.json','Resultados y posiciones Ramallo'],['ramalloCards','data/tour-ramallo-2026-hoyos.json','Tarjetas Ramallo'],['ligaNacional','assets/data/liga-nacional-prueba.json','Liga Nacional'],['liga1','assets/data/liga1-prueba.json','Liga 1']];
+const sources=[['serrano','data/tour-serrano-2026.json','Resultados y posiciones Serrano'],['serranoCards','data/tour-serrano-2026-hoyos.json','Tarjetas Serrano'],['bafg','data/tour-bafg-2026.json','Resultados y posiciones BAFG'],['bafgCards','data/tour-bafg-2026-hoyos.json','Tarjetas BAFG'],['general','data/ranking-general-2026.csv','Ranking nacional Caballeros','csv'],['femenino','data/ranking-femenino-2026.csv','Ranking nacional Damas','csv'],['categories','data/ranking-categorias-2026.json','Ranking por categorías'],['santaFe','data/tour-santa-fe-2026-re1-re9.json','Resultados Santa Fe'],['santaFeCards','data/tour-santa-fe-2026-hoyos.json','Tarjetas Santa Fe'],['santaFePositions','data/tour-santa-fe-2026-posiciones.json','Posiciones Santa Fe'],['sudoeste','data/tour-sudoeste-2026-re1-re7.json','Resultados Sudoeste'],['sudoesteCards','data/tour-sudoeste-2026-hoyos.json','Tarjetas Sudoeste'],['sudoestePositions','data/tour-sudoeste-2026-posiciones.json','Posiciones Sudoeste'],['ramallo','data/tour-ramallo-2026-re1.json','Resultados y posiciones Ramallo'],['ramalloCards','data/tour-ramallo-2026-hoyos.json','Tarjetas Ramallo'],['ligaNacional','assets/data/liga-nacional-prueba.json','Liga Nacional'],['liga1','assets/data/liga1-prueba.json','Liga 1'],['copa','assets/data/copa-republica-2026.json','Copa de la República']];
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n;};
 const fmt=v=>v===null||v===undefined?'—':Number(v).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const signed=v=>v===null||v===undefined?'—':v>0?'+'+v:v===0?'E':String(v);
@@ -14,7 +14,7 @@ async function history(){if(!db?.auth)return null;const {data:session,error}=awa
 async function load(){
  if(data&&!failed.length)return data;if(inflight)return inflight;const epoch=authEpoch;
  const task=(async()=>{const input={};failed=[];
- const results=await Promise.allSettled([...sources.map(async([key,path,label,type])=>{const r=await fetch(new URL(path,document.baseURI).href+'?v=20261117-tours',{cache:'no-cache'});if(!r.ok)throw Error(label);const value=type==='csv'?M.csv(await r.text()):await r.json();if(type==='csv'&&!value.every(x=>'name'in x&&'position'in x))throw Error(label);if(type!=='csv'&&(!value||typeof value!=='object'||!Array.isArray(value[key==='categories'?'categories':key==='ligaNacional'||key==='liga1'?'records':key.endsWith('Positions')?'positions':'results'])))throw Error(label);return [key,value];}),history().then(value=>['history',value])]);
+ const results=await Promise.allSettled([...sources.map(async([key,path,label,type])=>{const r=await fetch(new URL(path,document.baseURI).href+'?v=20261117-tours',{cache:'no-cache'});if(!r.ok)throw Error(label);const value=type==='csv'?M.csv(await r.text()):await r.json();if(type==='csv'&&!value.every(x=>'name'in x&&'position'in x))throw Error(label);if(type!=='csv'&&(!value||typeof value!=='object'||!Array.isArray(value[key==='categories'?'categories':key==='copa'?'jugadores':key==='ligaNacional'||key==='liga1'?'records':key.endsWith('Positions')?'positions':'results'])))throw Error(label);return [key,value];}),history().then(value=>['history',value])]);
  results.forEach((r,i)=>{if(r.status==='fulfilled'){if(r.value[1]!==null)input[r.value[0]]=r.value[1];}else failed.push(i<sources.length?sources[i][2]:'Historial vinculado');});
  const approved=await window.FAFGPublishedRanking?.latest();if(approved){input.previousRegistrations=[...(input.general||[]),...(input.femenino||[]),...(input.categories?.categories||[]).flatMap(c=>c.players)].map(x=>x.name);input.general=window.FAFGPublishedRanking.general(approved.payload);input.femenino=window.FAFGPublishedRanking.general(approved.payload,'Damas');input.categories={categories:window.FAFGPublishedRanking.categories(approved.payload),updated:approved.payload.updated};input.published=true;}
  if(epoch!==authEpoch)throw Error('La sesión cambió. Reabrí la carrera deportiva.');data=M.build(input);return data;
@@ -60,5 +60,22 @@ async function start(nextMode='directory',legacyOpen){const sequence=++request;m
 
 close.onclick=hide;back.onclick=()=>{if(selected&&mode==='directory'){directory();dialog.scrollTop=0;}else hide();};dialog.addEventListener('cancel',()=>{request++;});dialog.addEventListener('close',()=>{request++;body.querySelectorAll('details[open]').forEach(d=>d.open=false);origin?.focus?.();});
 const entry=el('div','card');const heading=el('h2',null,'Carreras deportivas');entry.append(heading,el('p','muted','Buscá a cualquier jugador de las planillas cargadas y consultá su recorrido.'));const access=button('Ver carreras de todos los jugadores',()=>{page=0;query='';start();});access.id='fafg-careers-directory-open';access.className='button secondary';entry.append(access);document.getElementById('ranking')?.append(entry);
-window.FAFGCareers={openMine:legacyOpen=>start('mine',legacyOpen),openDirectory:()=>start()};
+async function openPublicCards(){
+ const sequence=++request;mode='mine';legacy=null;origin=document.activeElement;
+ if(!dialog.open)dialog.showModal();
+ body.replaceChildren(el('p',null,'Reuniendo tus tarjetas publicadas…'));
+ try{
+  const [,pref]=await Promise.all([load(),db.rpc('fafg_mis_tarjetas_preferencia')]);
+  if(sequence!==request||!dialog.open)return;
+  if(pref.error)throw pref.error;
+  if(!pref.data){ownUnavailable('missing');return;}
+  const resolved=M.resolveMine(data.players,{linkedName:pref.data});
+  if(resolved.status!=='matched'){ownUnavailable(resolved.status);return;}
+  season='Todas';competition='Todas';
+  const p=resolved.player;
+  showPlayer({...p,events:p.events.filter(e=>!e.historicalOnly).map(({historical,...e})=>e)});
+  back.focus();
+ }catch{if(sequence===request)body.replaceChildren(el('p','cc-note','No se pudo cargar tu historial publicado.'),button('Reintentar',openPublicCards));}
+}
+window.FAFGCareers={openMine:legacyOpen=>start('mine',legacyOpen),openDirectory:()=>start(),openPublicCards};
 })();
