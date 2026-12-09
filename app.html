@@ -532,11 +532,13 @@ color:#fff!important
 .trevs-signature{display:flex;align-items:center;justify-content:center;gap:.35rem;padding:.875rem .5rem .375rem;color:inherit;font-family:ui-rounded,system-ui,sans-serif;font-size:.8125rem;font-weight:700;text-align:center}.trevs-signature svg{color:#238048;flex:none}.trevs-signature strong{font-weight:800}@media(prefers-color-scheme:dark){.trevs-signature svg{color:#72cf91}}
 </style><link rel="stylesheet" href="./assets/boggie.css?v=20261123-boggie-botines">
 <link rel="stylesheet" href="./assets/afo-2027.css?v=3"><style id="fafg-home-feature-pair">
-#inicio.active > .home-links:first-child { grid-auto-flow: row; }
-#inicio.active > .home-links:first-child > #afo-entry {grid-column: 1 / -1; width: 100%; box-sizing: border-box;}
-#inicio.active > .home-links:first-child > #afo-entry[hidden] {display: none !important;}
-#inicio.active > .home-links:first-child > .home-link {box-sizing:border-box;aspect-ratio:1 / 1;min-height:0;overflow-wrap:anywhere;}
-#inicio .fafg-boggie-icon .boggie-ball {width:36px;height:36px;background-size:50.27px 50.27px;background-position:-11.83px -8.55px;}
+#inicio.active > .home-links:first-child {grid-auto-flow:row;gap:8px;}
+#inicio.active > .home-links:first-child > #afo-entry {grid-column:1 / -1;width:100%;min-height:80px;padding:12px;box-sizing:border-box;}
+#inicio.active > .home-links:first-child > #afo-entry[hidden] {display:none !important;}
+#inicio.active > .home-links:first-child > .home-link {box-sizing:border-box;min-height:clamp(116px,31vw,130px);padding:9px 11px;gap:5px;overflow-wrap:anywhere;}
+#inicio.active > .home-links:first-child .home-link-icon {width:32px;height:32px;flex-basis:32px;border-radius:9px;font-size:19px;}
+#inicio.active > .home-links:first-child .home-link-icon > :is(img,svg) {width:27px !important;height:27px !important;}
+#inicio .fafg-boggie-icon .boggie-ball {width:28px;height:28px;background-size:39.1px 39.1px;background-position:-9.2px -6.65px;}
 body:has(#inicio.active #fafg-boggie-tile) > #boggie-launcher {display:none !important;}
 </style><style id="copa-republica-resultados-css">
 #copa-republica-content .copa-filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.8rem 0}
