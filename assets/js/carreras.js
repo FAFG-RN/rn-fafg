@@ -68,9 +68,9 @@ async function openPublicCards(){
   const [,pref]=await Promise.all([load(),db.rpc('fafg_mis_tarjetas_preferencia')]);
   if(sequence!==request||!dialog.open)return;
   if(pref.error)throw pref.error;
-  if(!pref.data){ownUnavailable('missing');return;}
+  if(!pref.data){body.replaceChildren(el('p','cc-note','Todavía no vinculaste tus tarjetas por DNI.'),button('Volver a Mi perfil',hide));return;}
   const resolved=M.resolveMine(data.players,{linkedName:pref.data});
-  if(resolved.status!=='matched'){ownUnavailable(resolved.status);return;}
+  if(resolved.status!=='matched'){body.replaceChildren(el('p','cc-note','No encontramos un historial publicado que coincida de forma única con tu ficha.'),button('Volver a Mi perfil',hide));return;}
   season='Todas';competition='Todas';
   const p=resolved.player;
   showPlayer({...p,events:p.events.filter(e=>!e.historicalOnly).map(({historical,...e})=>e)});
