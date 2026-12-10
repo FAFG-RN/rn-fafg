@@ -1,4 +1,4 @@
-const CACHE_NAME = 'footgolf-cache-ranking-20261209';
+const CACHE_NAME = 'footgolf-cache-ranking-20261209-r2';
 const SHEET_URL =
   'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ_z4_nPfXouAPBrb5eP2u5JqNXsg1aQedaRk25l36isMLJy21nPlxeKE1GvOX75MFp5sCLXjc6BegJ/pub?output=csv';
 
@@ -6,8 +6,8 @@ const urlsToCache = [
   './',
   './index.html',
   './categorias.html',
-  './js/ranking-public.js?v=rank-20261209',
-  './data/ranking-2026-12-09.json',
+  './js/ranking-public.js?v=rank-20261209-r2',
+  './data/ranking-2026-12-09-r2.json',
   './css/base.css',
   './css/responsive.css',
   './js/main.js',
