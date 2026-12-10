@@ -9,7 +9,7 @@
  async function latest(){if(!pending)pending=(async()=>{
    const [remote,snapshot]=await Promise.all([
      read(origin+'/rest/v1/rpc/get_fafg_ranking',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:'{}'}),
-     read('./data/ranking-2026-12-09.json').then(payload=>({payload}))
+     read('./data/ranking-2026-12-09-r2.json').then(payload=>({payload}))
    ]);
    if(valid(remote)&&(!valid(snapshot)||day(remote)>day(snapshot)))return remote;
    return valid(snapshot)?snapshot:null;

@@ -475,3 +475,7 @@ Inicio agrega una entrada a la consulta pública ya existente de Carreras deport
 - Fuente: planilla `324RANKING 250 09-12-26.xlsx`, hojas GENERAL y FEMENINO. Solo se publican campos del ranking, sin padrón.
 - 254 personas: 245 en General y 16 en Damas, con siete coincidencias. Se conserva FEMENINO para los puntajes en ambas tablas y se elimina una fila idéntica duplicada. Los puestos de General se ordenan por el puntaje consolidado.
 - App, sitio, categorías y perfil consultan el mismo corte. No se modifican torneos, inscripciones, accesos ni Rumbo a Copa Federación.
+
+### Revisión del corte 09/12/2026
+
+- Se reemplaza el corte público por la revisión del mismo Excel recibida el 10/12. Quedan 246 jugadores únicos (237 General, 16 Damas, siete en ambas), ocho menos que la versión anterior. Cambian los puntos consolidados de 27 jugadores; FEMENINO no cambia. La revisión usa una URL de datos distinta para invalidar la caché; no cambia la fecha del corte.
