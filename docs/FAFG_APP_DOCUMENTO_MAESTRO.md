@@ -463,3 +463,9 @@ Los botones de jugadores de Copa mantienen su altura y quedan separados 10 px, c
 ## 2026-12-08 — Entrada pública directa para el anuncio
 
 Inicio agrega una entrada a la consulta pública ya existente de Carreras deportivas. Es solo un acceso directo: no cambia autenticación, exposición de datos, vinculación de ficha ni el estado del botón AFO. Las tarjetas se muestran únicamente donde ya hay planillas cargadas.
+
+## 10/12/2026 · Rumbo a Copa Federación
+
+- Se respeta la base zonal de Liga Nacional 2026: 44 jugadores de Norte y 40 de Sur. No se incorporan quienes jugaron solamente Copa de la República.
+- Los puntos CR 2026 provienen de PTS RANK en RE3 del Excel oficial de la Copa, cotejado con los scores de AC1–AC3. Suman 21 jugadores de Norte y 17 de Sur.
+- Se mantienen los puntos previos de Liga F1–F6 y solo se reordena por total zonal. No se cambia el Ranking Nacional ni se modifica la selección de cupos.
