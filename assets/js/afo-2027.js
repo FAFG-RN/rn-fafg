@@ -1,7 +1,6 @@
 (() => {
   if (!client) return;
   const byId = id => document.getElementById(id);
-  const entry = byId('afo-entry');
   const admin = byId('afo-admin');
   const publish = byId('afo-publish');
   const adminStatus = byId('afo-admin-status');
@@ -41,7 +40,6 @@
     const {data, error} = await client.rpc('afo_2027_estado');
     if (version !== refreshVersion) return;
     state = error ? {} : data || {};
-    entry.hidden = !(state.abierta || state.admin);
     admin.hidden = !state.admin;
     publish.textContent = state.abierta ? 'Cerrar preinscripción' : 'Habilitar para jugadores';
     adminStatus.textContent = state.abierta ? 'Preinscripción abierta' : 'Vista privada de administración';
@@ -56,7 +54,6 @@
     if (!dialog.open) dialog.showModal();
   }
 
-  entry.addEventListener('click', () => open(!state.abierta && !state.admin));
   byId('afo-preview').addEventListener('click', () => open(true));
   byId('afo-back').addEventListener('click', () => dialog.close());
   cta.addEventListener('click', () => {
@@ -153,7 +150,6 @@
     session = current;
     if (!session) {
       ++refreshVersion;
-      if (state.admin) entry.hidden = !state.abierta;
       state = {};
       admin.hidden = true;
       byId('afo-key').value = '';
