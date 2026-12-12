@@ -479,3 +479,7 @@ Inicio agrega una entrada a la consulta pública ya existente de Carreras deport
 ### Revisión del corte 09/12/2026
 
 - Se reemplaza el corte público por la revisión del mismo Excel recibida el 10/12. Quedan 246 jugadores únicos (237 General, 16 Damas, siete en ambas), ocho menos que la versión anterior. Cambian los puntos consolidados de 27 jugadores; FEMENINO no cambia. La revisión usa una URL de datos distinta para invalidar la caché; no cambia la fecha del corte.
+
+## AFO 2027 — guía para jugadores (12/12/2026)
+
+Inicio muestra el banner AFO 2027 sin iniciar sesión y abre la guía pública completa. El acceso a la guía no consulta ni modifica el estado de preinscripción. Se conservan el formulario externo, la administración existente y sus permisos.
