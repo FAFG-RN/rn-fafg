@@ -48,6 +48,14 @@ async function profile(name,category){
  const key=normalizeRankingName(name);
  if(!key)return {status:'missing',updated:data.updated,source};
  const matches=data.categories.flatMap(group=>(group.players||[]).filter(p=>normalizeRankingName(p.name)===key).map(p=>({...p,category:group.name})));
+ const officialDamas=/^(?:d|ds|damas(?: senior)?)$/i.test(String(category||'').trim());
+ if(officialDamas){
+  const rankedWomen=approved?board(approved.payload,'Damas').filter(p=>normalizeRankingName(p.name)===key).map(p=>({...p,points:fmt(p.points),pos:p.position,category:'Damas'})):matches.filter(p=>/damas|femenino/i.test(p.category||''));
+  // A male age bucket in a legacy snapshot is not an official women's placing.
+  const selected=rankedWomen.length===1?{...rankedWomen[0],category:'Damas'}:
+   rankedWomen.length===0&&matches.length===1?{...matches[0],category:'Damas',pos:null,position:null}:null;
+  return {status:selected?'matched':matches.length||rankedWomen.length?'ambiguous':'missing',player:selected,updated:data.updated,source};
+ }
  let selected=matches.length===1?matches[0]:null;
  if(!selected&&category){const narrowed=matches.filter(p=>normalizeRankingName(p.category)===normalizeRankingName(category));if(narrowed.length===1)selected=narrowed[0];}
  return {status:selected?'matched':matches.length?'ambiguous':'missing',player:selected,updated:data.updated,source};
