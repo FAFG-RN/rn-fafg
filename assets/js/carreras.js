@@ -57,7 +57,46 @@ async function accountIdentity(){
  return {linkedId:profile?.jugador_id,linkedName:player?.nombre_completo,linkedWorkbookName:planillas?.nombre_en_planillas,declaredNames,displayName};
 }
 function ownUnavailable(status){selected=null;body.replaceChildren(el('h2',null,'Mi carrera deportiva'));back.textContent='← Volver a Mi perfil';const text=status==='signedOut'?'Iniciá sesión para abrir tu carrera deportiva.':status==='ambiguous'?'Tu identidad deportiva necesita una revisión porque hay más de una coincidencia. Tu cuenta no se asociará automáticamente a otra persona.':'Todavía no hay una coincidencia única entre los datos de tu cuenta y las planillas cargadas. La vinculación queda pendiente; tus resultados se conservan.';body.append(el('p','cc-note',text),button('Reintentar vinculación automática',()=>start('mine')),button('Volver a Mi perfil',hide));}
-async function start(nextMode='directory',legacyOpen){const sequence=++request;mode=nextMode;legacy=legacyOpen||legacy;origin=document.activeElement;if(!dialog.open)dialog.showModal();body.replaceChildren(el('p',null,'Reuniendo jugadores y resultados…'));try{const [,identity]=await Promise.all([load(),nextMode==='mine'?accountIdentity():null]);if(sequence!==request||!dialog.open)return;if(nextMode==='mine'){const resolved=identity.signedOut?{status:'signedOut'}:M.resolveMine(data.players,identity);if(resolved.status==='matched'){season='Todas';competition='Todas';showPlayer(resolved.player);}else ownUnavailable(resolved.status);}else directory();}catch(e){if(sequence!==request)return;body.replaceChildren(el('p','cc-note','No se pudieron cargar las carreras deportivas.'),button('Reintentar',()=>start(mode)));}back.focus();}
+
+async function ownOfficialCards(linkedId){
+ if(!linkedId||!db)return [];
+ const rows=[];
+ for(let offset=0;;offset+=200){
+  const {data:batch,error}=await db.from('tarjetas_historicas_privadas')
+   .select('temporada,competencia,zona,numero_ronda,estado,score_bruto,hoyos')
+   .eq('jugador_id',linkedId).order('temporada',{ascending:false})
+   .order('competencia').order('zona').order('numero_ronda').range(offset,offset+199);
+  if(error)throw Error('No se pudieron consultar las tarjetas cotejadas.');
+  if(!Array.isArray(batch))throw Error('Respuesta sin tarjetas.');
+  rows.push(...batch);
+  if(batch.length<200)return rows;
+ }
+}
+function showOfficialCards(rows){
+ const open=el('details','cc-official-cards'), title=el('summary',null,'Tarjetas cotejadas · '+rows.filter(r=>r.estado==='completa').length);
+ open.open=true;
+ open.append(title,el('p','cc-muted','Rondas revisadas contra los Excel oficiales. Si faltan golpes o el detalle no coincide con el total, se muestra solo el total registrado.'));
+ const grouped=new Map();
+ for(const r of rows){const group=r.competencia+' · '+r.temporada+(r.zona?' · '+r.zona:'');if(!grouped.has(group))grouped.set(group,[]);grouped.get(group).push(r);}
+ for(const [name,items] of grouped){
+  const group=el('details','cc-official-competition');
+  group.append(el('summary',null,name+' ('+items.length+')'));
+  for(const r of items){
+   const item=el('details','cc-official-round');
+   const label=r.competencia==='Copa de la República'||r.competencia==='Liga 1'?'Ronda ':'Fecha ';
+   const status=r.estado==='completa'?'Tarjeta':r.estado==='solo_total'?'Solo total':r.estado.toUpperCase();
+   item.append(el('summary',null,label+r.numero_ronda+' · '+status));
+   if(r.score_bruto!==null)line(item,'Golpes',r.score_bruto);
+   if(r.estado==='completa'&&Array.isArray(r.hoyos)&&r.hoyos.length===18)table(item,r.hoyos);
+   group.append(item);
+  }
+  open.append(group);
+ }
+ const anchor=body.querySelector('h2');
+ if(anchor)anchor.after(open);else body.prepend(open);
+}
+
+async function start(nextMode='directory',legacyOpen){const sequence=++request;mode=nextMode;legacy=legacyOpen||legacy;origin=document.activeElement;if(!dialog.open)dialog.showModal();body.replaceChildren(el('p',null,'Reuniendo jugadores y resultados…'));try{const identityTask=nextMode==='mine'?accountIdentity():Promise.resolve(null);const ownTask=identityTask.then(async info=>{try{return {cards:await ownOfficialCards(info?.linkedId)};}catch{return {cards:[],error:true};}});const [,identity,official]=await Promise.all([load(),identityTask,ownTask]);if(sequence!==request||!dialog.open)return;if(nextMode==='mine'){const resolved=identity.signedOut?{status:'signedOut'}:M.resolveMine(data.players,identity);if(resolved.status==='matched'){season='Todas';competition='Todas';showPlayer(resolved.player);}else if(official.cards.length){body.replaceChildren(el('h2',null,identity.linkedName||'Mis resultados y tarjetas'));back.textContent='← Volver a Mi perfil';}else ownUnavailable(resolved.status);if(official.cards.length)showOfficialCards(official.cards);else if(official.error)body.append(el('p','cc-note','No se pudieron cargar las tarjetas cotejadas. Volvé a intentar.'));}else directory();}catch(e){if(sequence!==request)return;body.replaceChildren(el('p','cc-note','No se pudieron cargar las carreras deportivas.'),button('Reintentar',()=>start(mode)));}back.focus();}
 
 close.onclick=hide;back.onclick=()=>{if(selected&&mode==='directory'){directory();dialog.scrollTop=0;}else hide();};dialog.addEventListener('cancel',()=>{request++;});dialog.addEventListener('close',()=>{request++;body.querySelectorAll('details[open]').forEach(d=>d.open=false);origin?.focus?.();});
 const entry=el('div','card');const heading=el('h2',null,'Carreras deportivas');entry.append(heading,el('p','muted','Buscá a cualquier jugador de las planillas cargadas y consultá su recorrido.'));const access=button('Ver carreras de todos los jugadores',()=>{page=0;query='';start();});access.id='fafg-careers-directory-open';access.className='button secondary';entry.append(access);document.getElementById('ranking')?.append(entry);
