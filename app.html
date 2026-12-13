@@ -652,8 +652,9 @@ document.getElementById('fafg-admin-toggle').addEventListener('click',()=>{
 });
 async function renderSession(session){
   if(recoveryMode)return;
-  if(!session){if(recoveryMode)return;activeUserId=null;document.getElementById('fafg-admin-entry').classList.add('hidden');document.getElementById('scores-list').replaceChildren();clearPhoto();loginPanel.classList.remove('hidden');privateProfile.classList.add('hidden');return;}
+  if(!session){if(recoveryMode)return;activeUserId=null;delete document.getElementById('profile-name').dataset.nombrePlanillas;document.getElementById('fafg-admin-entry').classList.add('hidden');document.getElementById('scores-list').replaceChildren();clearPhoto();loginPanel.classList.remove('hidden');privateProfile.classList.add('hidden');return;}
   activeUserId=session.user.id;
+  delete document.getElementById('profile-name').dataset.nombrePlanillas;
   void refreshAdminAccess(session.user.id);
   populateEditableProfile(session.user);renderPersonalDetails(session.user.user_metadata);
   loginPanel.classList.add('hidden');privateProfile.classList.remove('hidden');
@@ -664,12 +665,18 @@ async function renderSession(session){
   const {data:personalPhoto}=await client.from('fotos_perfil').select('foto_path').eq('usuario_id',session.user.id).maybeSingle();
   await showPhoto(personalPhoto?.foto_path);
   const {data:profile,error}=await client.from('perfiles').select('jugador_id,foto_path,jugadores(nombre_completo,ciudad,categoria)').eq('usuario_id',session.user.id).maybeSingle();
+  if(activeUserId!==session.user.id)return;
   if(error){profileMessage.textContent=friendlyError(error);document.getElementById('scores-list').textContent='No pudimos consultar la vinculación de tu ficha deportiva. Intentá nuevamente más tarde.';return;}
   if(!profile){if(session.user.id==='6d2887ea-5b84-4ee3-84d4-8a88a36da00c'){document.getElementById('profile-name').textContent='TREVOLAZAVALA LUCIANO';profileMessage.textContent='Resultados históricos disponibles en modo piloto. La vinculación definitiva de tu ficha deportiva sigue pendiente.';showPublishedPilotScores();return;}profileMessage.textContent='Tu cuenta ya está habilitada para usar FAFG App. Tu ficha deportiva oficial todavía no está vinculada; podés utilizar Noticias, inscripciones y demás servicios sin esperar aprobación.';document.getElementById('scores-list').textContent='Tu historial deportivo todavía no está vinculado a esta cuenta. Los resultados cargados se conservan; FAFG debe asociar tu usuario con la ficha deportiva existente.';return;}
   const player=profile.jugadores;
   if(!personalPhoto?.foto_path)await showPhoto(profile.foto_path);
   await loadPlayerScores(profile.jugador_id,player?.nombre_completo);
-  document.getElementById('profile-name').textContent=player?.nombre_completo||'Mi perfil';
+  if(activeUserId!==session.user.id)return;
+  const {data:planillas}=await client.from('jugadores').select('nombre_en_planillas').eq('id',profile.jugador_id).maybeSingle();
+  if(activeUserId!==session.user.id)return;
+  const playerNameNode=document.getElementById('profile-name');
+  if(planillas?.nombre_en_planillas)playerNameNode.dataset.nombrePlanillas=planillas.nombre_en_planillas;
+  playerNameNode.textContent=player?.nombre_completo||'Mi perfil';
   document.getElementById('profile-meta').textContent=[player?.ciudad,player?.categoria].filter(Boolean).join(' · ');const cred=document.getElementById('fafg-credential');document.getElementById('credential-name').textContent=player?.nombre_completo||'Jugador FAFG';document.getElementById('credential-location').textContent=player?.ciudad||'';document.getElementById('credential-category').textContent='Categoría: '+(player?.categoria||'Sin categoría registrada');const credPhoto=document.getElementById('credential-photo'),profilePhoto=document.getElementById('profile-photo');if(profilePhoto?.src&&!profilePhoto.hidden){credPhoto.src=profilePhoto.src;credPhoto.hidden=false}else{credPhoto.hidden=true;credPhoto.removeAttribute('src')}document.getElementById('credential-open').classList.remove('hidden');
   // Socios activos confirmados por FAFG para las diez fichas individuales iniciales.
   const sociosIniciales=new Set(['LUCIANO TREVOLAZAVALA','RODRIGO UBEDA','ALBANO CASONI','MATIAS RAMIRO FERREYRA','SEBASTIAN OLMEDO','MARIO BOERO','VICTOR GONZALEZ','BRUNO PIRCHIO','LEONARDO ZELAYA','IVAN VILLALBA']);
@@ -679,7 +686,7 @@ async function renderSession(session){
   // Puntos, posición, HCP y torneos provienen del ranking público, sin recurrir a tablas anteriores.
   let rankingActualizado=null,rankingUpdated='',rankingIssue='';
   try{
-    const resolved=await window.FAFGPublishedRanking.profile(player?.nombre_completo,player?.categoria);
+    const resolved=await window.FAFGPublishedRanking.profile(planillas?.nombre_en_planillas||player?.nombre_completo,player?.categoria);
     if(activeUserId!==session.user.id)return;
     if(resolved.status==='matched'){rankingActualizado=resolved.player;rankingUpdated=resolved.updated;}
     else rankingIssue=resolved.status==='ambiguous'?'Tu ficha requiere verificar la coincidencia con el Ranking Nacional.':'Tu ficha todavía no tiene una coincidencia en el Ranking Nacional publicado.';
@@ -1058,6 +1065,6 @@ function sync(){section.classList.remove('hidden');section.style.display='block'
 select.value='Tour de Santa Fe';select.addEventListener('change',render);new MutationObserver(sync).observe(name,{childList:true,subtree:true,characterData:true});sync();
 })();
 </script>
-<script src="./assets/js/liga-nacional-prueba.js" defer></script>
-<script src="./assets/js/liga1-prueba.js" defer></script><script defer src="./assets/js/copa-republica-2026.js?v=20261208-rondas123"></script>
-<script src="./assets/js/mis-tours-logos.js" defer></script><script src="./assets/js/tutoriales-ayuda.js?v=20261114-globo" defer></script><script src="./assets/js/carreras-model.js?v=20261209-copa-hoyos" defer></script><script src="./assets/js/carreras.js?v=20261209-copa-hoyos" defer></script><script src="./assets/js/vincular-tarjetas-dni.js?v=20261209" defer></script><script src="./assets/js/boggie.js?v=20261123-boggie-botines" defer></script></body></html>
+<script src="./assets/js/liga-nacional-prueba.js?v=20261213-identidad" defer></script>
+<script src="./assets/js/liga1-prueba.js?v=20261213-identidad" defer></script><script defer src="./assets/js/copa-republica-2026.js?v=20261213-identidad"></script>
+<script src="./assets/js/mis-tours-logos.js" defer></script><script src="./assets/js/tutoriales-ayuda.js?v=20261114-globo" defer></script><script src="./assets/js/carreras-model.js?v=20261213-identidad" defer></script><script src="./assets/js/carreras.js?v=20261213-identidad" defer></script><script src="./assets/js/vincular-tarjetas-dni.js?v=20261209" defer></script><script src="./assets/js/boggie.js?v=20261123-boggie-botines" defer></script></body></html>
