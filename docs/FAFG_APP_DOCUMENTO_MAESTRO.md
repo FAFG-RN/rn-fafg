@@ -483,3 +483,7 @@ Inicio agrega una entrada a la consulta pública ya existente de Carreras deport
 ## AFO 2027 — guía para jugadores (12/12/2026)
 
 Inicio muestra el banner AFO 2027 sin iniciar sesión y abre la guía pública completa. El acceso a la guía no consulta ni modifica el estado de preinscripción. Se conservan el formulario externo, la administración existente y sus permisos.
+
+## 2026-12-13 · DNI declarado en Editar perfil
+- En rama de corrección: campo editable con teclado numérico y validación de 7 u 8 dígitos. Si se deja vacío no borra el último DNI declarado.
+- Se guarda únicamente en `dni_declarado`, igual que en el registro. No modifica la ficha oficial, permisos, vinculación ni tarjetas. No publicar antes de verificar la corrección.
