@@ -18,7 +18,7 @@
   let entries, pending, personal, draw;
   function paintProfile() {
     if (!personal || !entries) return;
-    const key = identity(profile.textContent || '');
+    const key = identity(profile.dataset.nombrePlanillas || profile.textContent || '');
     const matches = entries.filter(x => identity(x.nombre) === key);
     personal.replaceChildren();
     if (matches.length !== 1) return;

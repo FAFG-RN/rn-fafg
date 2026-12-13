@@ -487,3 +487,8 @@ Inicio muestra el banner AFO 2027 sin iniciar sesión y abre la guía pública c
 ## 2026-12-13 · DNI declarado en Editar perfil
 - En rama de corrección: campo editable con teclado numérico y validación de 7 u 8 dígitos. Si se deja vacío no borra el último DNI declarado.
 - Se guarda únicamente en `dni_declarado`, igual que en el registro. No modifica la ficha oficial, permisos, vinculación ni tarjetas. No publicar antes de verificar la corrección.
+
+## 2026-12-13 · Nombre oficial y nombre de planilla
+- Preparado en rama: la ficha conserva su nombre completo. La consulta exacta del ranking, Liga Nacional, Liga 1, Copa y carrera puede usar un nombre deportivo alternativo cotejado por FAFG. No se recortan apellidos ni se cambian puntajes.
+- Aplicar la migración antes de asignar nombres verificados; la app mantiene su consulta anterior si el campo falta. No guardar DNI, correos, cuentas o listados de acreditación en el repositorio. Las coincidencias ambiguas siguen pendientes de revisión.
+- Separado de la auditoría masiva de Excel y del futuro importador por identificador estable.

@@ -47,7 +47,13 @@ function stats(player,season='Todas'){const events=player.events.filter(e=>seaso
 function resolveMine(players,identity={}){
  if(identity.linkedId){const matches=players.filter(p=>p.databaseIds?.includes(identity.linkedId));if(matches.length===1)return {status:'matched',player:matches[0],source:'linked'};if(matches.length>1)return {status:'ambiguous'};}
  const find=name=>players.filter(p=>p.key===key(name));
- if(key(identity.linkedName)){const matches=find(identity.linkedName);return matches.length===1&&!matches[0].ambiguous?{status:'matched',player:matches[0],source:'linked'}:{status:matches.length?'ambiguous':'missing'};}
+ if(key(identity.linkedName)){
+  const official=find(identity.linkedName);
+  const workbook=key(identity.linkedWorkbookName)?find(identity.linkedWorkbookName):[];
+  const matches=[...new Set([...official,...workbook])];
+  if(matches.length===1&&!matches[0].ambiguous)return {status:'matched',player:matches[0],source:'linked'};
+  return {status:matches.length?'ambiguous':'missing'};
+ }
  const declared=[...new Set((identity.declaredNames||[]).map(key).filter(Boolean))];
  const names=declared.length?declared:[key(identity.displayName)].filter(Boolean);
  if(!names.length)return {status:'incomplete'};
