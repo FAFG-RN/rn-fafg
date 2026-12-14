@@ -492,3 +492,7 @@ Inicio muestra el banner AFO 2027 sin iniciar sesión y abre la guía pública c
 - Preparado en rama: la ficha conserva su nombre completo. La consulta exacta del ranking, Liga Nacional, Liga 1, Copa y carrera puede usar un nombre deportivo alternativo cotejado por FAFG. No se recortan apellidos ni se cambian puntajes.
 - Aplicar la migración antes de asignar nombres verificados; la app mantiene su consulta anterior si el campo falta. No guardar DNI, correos, cuentas o listados de acreditación en el repositorio. Las coincidencias ambiguas siguen pendientes de revisión.
 - Separado de la auditoría masiva de Excel y del futuro importador por identificador estable.
+
+## 14/12/2026 · Aviso de ficha deportiva pendiente
+
+Al crear una cuenta con DNI y en Mi perfil mientras no exista ficha vinculada, se confirma que los datos fueron recibidos y se indica volver a abrir la app para consultar Mis resultados y tarjetas una vez aprobada la ficha. No promete plazos, no pide repetir el DNI y no cambia permisos, tarjetas, pagos ni la verificación manual. Si falta el DNI, indica cargarlo en Editar perfil. El aviso desaparece al quedar vinculada la ficha.
