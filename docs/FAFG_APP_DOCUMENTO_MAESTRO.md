@@ -496,3 +496,11 @@ Inicio muestra el banner AFO 2027 sin iniciar sesión y abre la guía pública c
 ## 14/12/2026 · Aviso de ficha deportiva pendiente
 
 Al crear una cuenta con DNI y en Mi perfil mientras no exista ficha vinculada, se confirma que los datos fueron recibidos y se indica volver a abrir la app para consultar Mis resultados y tarjetas una vez aprobada la ficha. No promete plazos, no pide repetir el DNI y no cambia permisos, tarjetas, pagos ni la verificación manual. Si falta el DNI, indica cargarlo en Editar perfil. El aviso desaparece al quedar vinculada la ficha.
+
+
+## 15/12/2026 · Los Teros: Live Score y registro de canchas
+
+- Ronda con amigos: el QR de anotadores permanece separado. Solo el organizador puede habilitar o deshabilitar el QR de espectadores. Abre sin cuenta, en modo lectura; el enlace no está listado y puede reenviarse. No incluye el código de anotación, fichas, DNI ni tarjetas por hoyo.
+- Configurar cancha y pares: registro personal del organizador con nombre, 18 pares e imagen opcional (JPG, PNG o WebP, normalizada a JPEG). Reusar una cancha copia su imagen a la ronda. Agregar una imagen no cambia golpes. Si ya hay golpes, no se permite alterar los pares desde el registro.
+- Migraciones aditivas, primero `supabase/amistosas_canchas_registro.sql` y luego `supabase/los_teros_espectadores.sql`. Las rondas existentes no se habilitan para espectadores de forma automática.
+- Verificación aislada: altas y edición con permisos de dueño, foto en ronda existente conservando golpes, lectura anónima limitada, revocación y rotación del enlace. Pendiente: escaneo y actualización real en dos celulares durante el piloto. La exportación con diseño de tarjeta compartible se mantiene aparte.
