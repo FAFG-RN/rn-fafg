@@ -510,3 +510,7 @@ Al crear una cuenta con DNI y en Mi perfil mientras no exista ficha vinculada, s
 - La exportación anterior incluía solo la clasificación. La propuesta de corrección comparte los 18 golpes de cada jugador, divididos en dos bloques de nueve, con par por hoyo, total y diferencia. Un golpe sin cargar se muestra con un guion; NPT conserva su estado.
 - Se usa la lectura ya disponible de la ronda finalizada. No reabre tarjetas, no escribe en Supabase y no agrega campos al enlace público de espectadores. Imagen PNG y alternativa de texto o descarga según el dispositivo.
 - Cambio preparado para revisión antes de publicar. El menú de compartir de iPhone requiere comprobación en dispositivo.
+
+### Ajuste de lectura de la tarjeta compartida
+
+Primer bloque: subtotal de hoyos 1–9. Segundo bloque: subtotal de hoyos 10–18 y total de los 18, una sola vez. Los subtotales con hoyos sin carga se identifican como parciales; NPT se conserva. Solo cambia la presentación de la imagen y el texto compartibles; no se modifican resultados ni Live Score.
