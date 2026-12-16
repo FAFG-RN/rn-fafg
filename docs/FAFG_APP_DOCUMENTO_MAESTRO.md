@@ -504,3 +504,9 @@ Al crear una cuenta con DNI y en Mi perfil mientras no exista ficha vinculada, s
 - Configurar cancha y pares: registro personal del organizador con nombre, 18 pares e imagen opcional (JPG, PNG o WebP, normalizada a JPEG). Reusar una cancha copia su imagen a la ronda. Agregar una imagen no cambia golpes. Si ya hay golpes, no se permite alterar los pares desde el registro.
 - Migraciones aditivas, primero `supabase/amistosas_canchas_registro.sql` y luego `supabase/los_teros_espectadores.sql`. Las rondas existentes no se habilitan para espectadores de forma automática.
 - Verificación aislada: altas y edición con permisos de dueño, foto en ronda existente conservando golpes, lectura anónima limitada, revocación y rotación del enlace. Pendiente: escaneo y actualización real en dos celulares durante el piloto. La exportación con diseño de tarjeta compartible se mantiene aparte.
+
+## 16/12/2026 · Compartir tarjeta de Ronda con amigos
+
+- La exportación anterior incluía solo la clasificación. La propuesta de corrección comparte los 18 golpes de cada jugador, divididos en dos bloques de nueve, con par por hoyo, total y diferencia. Un golpe sin cargar se muestra con un guion; NPT conserva su estado.
+- Se usa la lectura ya disponible de la ronda finalizada. No reabre tarjetas, no escribe en Supabase y no agrega campos al enlace público de espectadores. Imagen PNG y alternativa de texto o descarga según el dispositivo.
+- Cambio preparado para revisión antes de publicar. El menú de compartir de iPhone requiere comprobación en dispositivo.
