@@ -19,6 +19,7 @@
     return [course.city, course.province].filter(Boolean).join(', ');
   }
   function directions(course) {
+    if (/^https:\/\/maps\.app\.goo\.gl\/[A-Za-z0-9]+$/.test(course.mapUrl)) return course.mapUrl;
     const query = coords(course) ? course.lat + ',' + course.lng :
       [course.name, course.address, place(course), 'Argentina'].filter(Boolean).join(', ');
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
@@ -90,7 +91,7 @@
   }).then(data => {
     if (!Array.isArray(data)) throw new Error('Formato de directorio');
     courses = data.filter(row => row && text(row.name) && text(row.city) && text(row.province)).map(row => {
-      const c = {name:text(row.name), city:text(row.city), province:text(row.province), address:text(row.address), lat:row.lat, lng:row.lng};
+      const c = {name:text(row.name), city:text(row.city), province:text(row.province), address:text(row.address), lat:row.lat, lng:row.lng, mapUrl:text(row.mapUrl)};
       c.query = normalize([c.name, c.city, c.province].join(' '));
       return c;
     });
