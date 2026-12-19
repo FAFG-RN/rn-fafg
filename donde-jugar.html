@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102c53">
+<link rel="icon" href="./assets/icons/favicon.ico">
+<title>Dónde jugar · FAFG</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef4fa;--paper:#fff;--text:#173d5f;--muted:#435f77;--line:#b8cde0;--accent:#176a9c;color:var(--text);background:var(--bg);font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}header{background:#102c53;color:#fff}header>div,main{max-width:760px;margin:auto;padding:18px clamp(16px,4vw,30px)}header a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}h1{margin:12px 0 4px;font-size:clamp(30px,7vw,42px);line-height:1.1}header p{color:#dbebf7;margin:0 0 8px;line-height:1.5}main{padding-bottom:32px}section,li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}label{display:block;font-weight:650;margin-bottom:7px}input,button{font:inherit;border-radius:10px;min-height:44px}input{width:100%;color:var(--text);background:var(--paper);padding:10px 12px;border:1px solid var(--line);font-size:16px}button{margin-top:12px;background:#176a9c;color:#fff;border:none;padding:8px 14px;font-weight:650;cursor:pointer}button:disabled{opacity:.72;cursor:wait}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #168fbe;outline-offset:3px}.hint,#location-status{color:var(--muted);font-size:.88rem;margin:8px 0 0;line-height:1.4}#location-status:empty{display:none}#result-status{margin:20px 0 10px;line-height:1.5;color:var(--muted)}ul{display:grid;gap:10px;list-style:none;padding:0;margin:0}li h2{margin:0 0 4px;font-size:1.08rem}li p{margin:0;line-height:1.5}li a{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;color:var(--accent);font-weight:650}[hidden]{display:none!important}
+@media(prefers-color-scheme:dark){:root{--bg:#091a2e;--paper:#102c53;--text:#eff6fd;--muted:#bcd3e9;--line:#456887;--accent:#8ed7ff}}
+</style>
+<script src="./assets/js/donde-jugar.js" defer></script>
+</head>
+<body>
+<header><div><a href="./app.html">‹ Volver a Inicio</a><h1>Dónde jugar</h1><p>Encontrá una cancha de footgolf por ciudad, provincia o cercanía.</p></div></header>
+<main>
+<section aria-label="Buscar canchas">
+<label for="course-search">Ciudad, provincia o nombre de la cancha</label>
+<input type="search" id="course-search" placeholder="Ej.: Tandil, Buenos Aires" autocomplete="off">
+<button type="button" id="course-nearby" hidden>📍 Usar mi ubicación</button>
+<p class="hint" id="course-privacy" hidden>Tu ubicación se usa solo en este dispositivo para ordenar las canchas por distancia.</p>
+<p id="location-status" role="status"></p>
+</section>
+<p id="result-status" role="status">Cargando canchas…</p>
+<ul id="course-list" aria-label="Canchas disponibles"></ul>
+<noscript>Activá JavaScript para buscar canchas.</noscript>
+</main>
+</body>
+</html>
