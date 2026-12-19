@@ -523,3 +523,6 @@ Primer bloque: subtotal de hoyos 1–9. Segundo bloque: subtotal de hoyos 10–1
 ### Directorio «Dónde jugar»: Los Teros (19/12/2026)
 - Se incorpora Los Teros Footgolf (Bella Italia, Santa Fe), identificado en el mapa como Viñedos Los Teros. El directorio pasa de 11 a 12 fichas.
 - La ficha abre el pin de Google Maps aportado por el organizador. No muestra una distancia sin coordenadas verificadas. No se modifican inscripciones, tarjetas ni resultados.
+
+### Orden de accesos de Inicio (19/12/2026)
+- AFO 2027 permanece arriba y separado. Tarjeta digital queda inmediatamente debajo, primera entre los accesos azules. Se conserva el orden de los demás botones y sus destinos.
