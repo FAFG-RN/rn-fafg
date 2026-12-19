@@ -9,6 +9,15 @@
     "source": "https://huichacura.com.ar/como-llegar/"
   },
   {
+    "name": "Club Social y Campo de Pato",
+    "city": "Balcarce",
+    "province": "Buenos Aires",
+    "address": "Av. José de San Martín 4157, cerca del cruce RN 226 y RP 55",
+    "lat": -37.81885,
+    "lng": -58.22989,
+    "source": "https://app.footgolf.world/campos_detalle.aspx?id=219"
+  },
+  {
     "name": "La Serranita Footgolf",
     "city": "Mar del Plata",
     "province": "Buenos Aires",
