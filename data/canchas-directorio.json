@@ -97,5 +97,13 @@
     "lat": -38.14201,
     "lng": -61.79386,
     "source": "https://sierrasdelaventana.tur.ar/que-hacer/golf/"
+  },
+  {
+    "name": "Los Teros Footgolf",
+    "city": "Bella Italia",
+    "province": "Santa Fe",
+    "address": "Viñedos Los Teros",
+    "mapUrl": "https://maps.app.goo.gl/ARpLTHPopqqfpL6i6",
+    "source": "https://maps.app.goo.gl/ARpLTHPopqqfpL6i6"
   }
 ]
