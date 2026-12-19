@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "name": "Footgolf Park Huicha Curá",
+    "city": "Tandil",
+    "province": "Buenos Aires",
+    "address": "Zona El Centinela",
+    "lat": -37.341417,
+    "lng": -59.166353,
+    "source": "https://huichacura.com.ar/como-llegar/"
+  },
+  {
+    "name": "La Serranita Footgolf",
+    "city": "Mar del Plata",
+    "province": "Buenos Aires",
+    "address": "Ruta Nacional 226, km 24,5 · Colinas Verdes",
+    "lat": -37.88423,
+    "lng": -57.83671,
+    "source": "https://www.complejolaserranita.com/actividades/"
+  },
+  {
+    "name": "Golf Club La Camila",
+    "city": "Azul",
+    "province": "Buenos Aires",
+    "address": "Ruta Nacional 3, km 298,5",
+    "lat": -36.7871,
+    "lng": -59.8278,
+    "source": "https://www.diarioeltiempo.com.ar/nota-llega-el-footgolf-a-nuestra-ciudad---208194"
+  },
+  {
+    "name": "Golf Club San Jorge",
+    "city": "San Jorge",
+    "province": "Santa Fe",
+    "address": "Predio de golf del Club Atlético San Jorge",
+    "lat": -31.90697,
+    "lng": -61.87166,
+    "source": "https://app.footgolf.world/campos_detalle.aspx?id=238"
+  },
+  {
+    "name": "Cañada Rosquín Golf Club",
+    "city": "Cañada Rosquín",
+    "province": "Santa Fe",
+    "address": "Av. de Circunvalación",
+    "lat": -32.05508,
+    "lng": -61.60934,
+    "source": "https://app.footgolf.world/campos_detalle.aspx?id=237"
+  },
+  {
+    "name": "La Cantera Golf",
+    "city": "Victoria",
+    "province": "Entre Ríos",
+    "address": "Ruta Provincial 11, km 106",
+    "lat": -32.53915,
+    "lng": -60.1857,
+    "source": "https://lacanteragolf.com/"
+  },
+  {
+    "name": "Casilda Golf Club",
+    "city": "Casilda",
+    "province": "Santa Fe",
+    "address": "Ruta Nacional 33",
+    "lat": -33.02593,
+    "lng": -61.10767,
+    "source": "https://argolfreview.com.ar/canchas/casilda-golf-club"
+  },
+  {
+    "name": "San Pedro Golf Club",
+    "city": "San Pedro",
+    "province": "Buenos Aires",
+    "address": "Callejón Parra 7590",
+    "lat": -33.763,
+    "lng": -59.70742,
+    "source": "https://fgsl.org.ar/bienvenido-san-pedro-golf-club-la-institucion-sampedrina-se-suma-a-nuestra-federacion/"
+  },
+  {
+    "name": "Los Cedros Footgolf",
+    "city": "Malvinas Argentinas",
+    "province": "Buenos Aires",
+    "address": "César Bacle",
+    "lat": -34.52221,
+    "lng": -58.6882,
+    "source": "https://www.bafg.com.ar/"
+  },
+  {
+    "name": "Golf Club Sierra de la Ventana",
+    "city": "Sierra de la Ventana",
+    "province": "Buenos Aires",
+    "address": "Av. del Golf 300",
+    "lat": -38.14201,
+    "lng": -61.79386,
+    "source": "https://sierrasdelaventana.tur.ar/que-hacer/golf/"
+  }
+]
