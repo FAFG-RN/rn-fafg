@@ -514,3 +514,8 @@ Al crear una cuenta con DNI y en Mi perfil mientras no exista ficha vinculada, s
 ### Ajuste de lectura de la tarjeta compartida
 
 Primer bloque: subtotal de hoyos 1–9. Segundo bloque: subtotal de hoyos 10–18 y total de los 18, una sola vez. Los subtotales con hoyos sin carga se identifican como parciales; NPT se conserva. Solo cambia la presentación de la imagen y el texto compartibles; no se modifican resultados ni Live Score.
+
+### Directorio «Dónde jugar» (19/12/2026)
+- Desde Inicio, acceso ancho a `donde-jugar.html`, público y sin cuenta cuando se publique. Los seis accesos principales comparten una columna, 80 px de altura mínima y el azul de Tarjeta digital; AFO 2027 conserva su diseño y separación. Verificado en 320, 390 y 1280 px, con apertura funcional de Conocé la FAFG, Calendario y Dónde jugar.
+- Catálogo independiente de las canchas privadas de la tarjeta digital, sin cambios en Supabase. No publicar sedes sin confirmación. El borrador inicial contiene 11 canchas verificadas, incluida la sede Club Social y Campo de Pato de Balcarce confirmada por Luciano.
+- Editar `data/canchas-directorio.json` con objetos que tengan `name`, `city`, `province` y, si están confirmados, `address`, `lat` y `lng` numéricos. Los resultados llevan a Google Maps. La ubicación del jugador se pide solo si toca «Usar mi ubicación», no se guarda ni se envía a un servidor y ordena por distancia en línea recta. Sin permiso, la búsqueda por texto sigue disponible.
