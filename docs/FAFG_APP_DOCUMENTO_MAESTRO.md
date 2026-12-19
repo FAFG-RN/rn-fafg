@@ -519,3 +519,7 @@ Primer bloque: subtotal de hoyos 1–9. Segundo bloque: subtotal de hoyos 10–1
 - Desde Inicio, acceso ancho a `donde-jugar.html`, público y sin cuenta cuando se publique. Los seis accesos principales comparten una columna, 80 px de altura mínima y el azul de Tarjeta digital; AFO 2027 conserva su diseño y separación. Verificado en 320, 390 y 1280 px, con apertura funcional de Conocé la FAFG, Calendario y Dónde jugar.
 - Catálogo independiente de las canchas privadas de la tarjeta digital, sin cambios en Supabase. No publicar sedes sin confirmación. El borrador inicial contiene 11 canchas verificadas, incluida la sede Club Social y Campo de Pato de Balcarce confirmada por Luciano.
 - Editar `data/canchas-directorio.json` con objetos que tengan `name`, `city`, `province` y, si están confirmados, `address`, `lat` y `lng` numéricos. Los resultados llevan a Google Maps. La ubicación del jugador se pide solo si toca «Usar mi ubicación», no se guarda ni se envía a un servidor y ordena por distancia en línea recta. Sin permiso, la búsqueda por texto sigue disponible.
+
+### Directorio «Dónde jugar»: Los Teros (19/12/2026)
+- Se incorpora Los Teros Footgolf (Bella Italia, Santa Fe), identificado en el mapa como Viñedos Los Teros. El directorio pasa de 11 a 12 fichas.
+- La ficha abre el pin de Google Maps aportado por el organizador. No muestra una distancia sin coordenadas verificadas. No se modifican inscripciones, tarjetas ni resultados.
