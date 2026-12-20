@@ -5,7 +5,7 @@ const id=x=>document.getElementById(x), token=location.hash.slice(1);
 let imageLoaded=false;
 function clear(msg){id('card').hidden=true;id('rows').replaceChildren();id('venue').textContent='Resultados en vivo';id('event').textContent=id('counts').textContent='';id('photo').hidden=true;id('photo').removeAttribute('src');id('msg').textContent=msg;}
 function render(d){
- const list=Array.isArray(d.jugadores)?d.jugadores:[];
+ const list=Array.isArray(d.jugadores)?d.jugadores.slice().sort((a,b)=>Number(!a.hoyos||!!a.npt)-Number(!b.hoyos||!!b.npt)||((a.hoyos&&!a.npt&&b.hoyos&&!b.npt)?(a.golpes-b.golpes||b.hoyos-a.hoyos):Number(!!a.npt)-Number(!!b.npt))):[];
  id('venue').textContent=d.cancha&&d.cancha!=='Cancha sin configurar'?d.cancha:d.nombre||'Resultados en vivo';
  id('event').textContent=d.nombre===id('venue').textContent?'':d.nombre||'';
  id('counts').textContent=list.length+' jugadores · '+(d.lineas||0)+' líneas · 18 hoyos';
@@ -18,7 +18,7 @@ function render(d){
    vals.forEach((v,j)=>{const td=document.createElement('td');td.textContent=v;if(j===1){const tag=document.createElement('small');tag.textContent='Línea '+e.linea;td.append(tag);}tr.append(td);});nodes.append(tr);
  }
  id('rows').replaceChildren(nodes);id('card').hidden=!list.length;
- id('msg').textContent=list.length?'Actualizado '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+'. Compará jugadores con igual cantidad de hoyos.':'Todavía no hay jugadores cargados.';
+ id('msg').textContent=list.length?'Actualizado '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+'. Ordenado por golpes acumulados. Compará jugadores con igual cantidad de hoyos.':'Todavía no hay jugadores cargados.';
 }
 async function refresh(){
  try {
