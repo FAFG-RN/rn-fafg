@@ -535,3 +535,8 @@ Primer bloque: subtotal de hoyos 1–9. Segundo bloque: subtotal de hoyos 10–1
 ## Novedades de los tours en Inicio
 
 - Los cinco encabezados de los acordeones de Noticias muestran «Novedades de [tour]». Se conservan logos, enlaces y contenido interior.
+
+### Próximas fechas y Noticias por tour (22/12/2026)
+- Cada uno de los cinco acordeones conserva su logo, nombre, noticias y enlaces. Dentro del tour, «Próximas fechas» abre por defecto y «Noticias» muestra el contenido que ya existía.
+- Mientras no existan fechas confirmadas, se muestra «Todavía no hay fechas confirmadas», sin fechas de ejemplo ni inscripción habilitada. No se modifican calendario, Inicio, AFO o Ronda.
+- Para una etapa posterior: ficha pública web por fecha con sede, horarios de acreditación y salida, precios de socio/no socio, alias y titular. El comprobante no será obligatorio para inscribirse: si el pago sigue pendiente, el jugador puede mostrarlo en la mesa de acreditación. El cupo se confirma al verificar la transferencia. Esta etapa no se incluye en este cambio.
