@@ -526,3 +526,8 @@ Primer bloque: subtotal de hoyos 1–9. Segundo bloque: subtotal de hoyos 10–1
 
 ### Orden de accesos de Inicio (19/12/2026)
 - AFO 2027 permanece arriba y separado. Tarjeta digital queda inmediatamente debajo, primera entre los accesos azules. Se conserva el orden de los demás botones y sus destinos.
+
+## Calendario FAFG 2027
+
+- Inicio conserva el acceso, panel y filtros del calendario en el mismo formato. El AFO (2–4 de abril de 2027, Hotel Llao Llao, Bariloche) es la única fecha confirmada que se muestra; no se agregan satélites ni otras fechas hasta su confirmación.
+- La ficha enlaza a la guía pública. «Mis torneos» guarda únicamente la intención en el dispositivo: no inscribe, no reserva cupo y no promete recordatorios. No se cambian datos ni permisos de Supabase.
