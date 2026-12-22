@@ -531,3 +531,7 @@ Primer bloque: subtotal de hoyos 1–9. Segundo bloque: subtotal de hoyos 10–1
 
 - Inicio conserva el acceso, panel y filtros del calendario en el mismo formato. El AFO (2–4 de abril de 2027, Hotel Llao Llao, Bariloche) es la única fecha confirmada que se muestra; no se agregan satélites ni otras fechas hasta su confirmación.
 - La ficha enlaza a la guía pública. «Mis torneos» guarda únicamente la intención en el dispositivo: no inscribe, no reserva cupo y no promete recordatorios. No se cambian datos ni permisos de Supabase.
+
+## Novedades de los tours en Inicio
+
+- Los cinco encabezados de los acordeones de Noticias muestran «Novedades de [tour]». Se conservan logos, enlaces y contenido interior.
